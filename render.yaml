@@ -1,0 +1,30 @@
+# Receita para o Render montar a API sozinho (New > Blueprint > escolher este repositório).
+# Nenhum segredo mora aqui: este arquivo é público.
+services:
+  - type: web
+    name: controle-de-gastos-api
+    runtime: node
+    plan: free
+    # O banco no MongoDB Atlas deve ficar perto: AWS, N. Virginia (us-east-1).
+    region: virginia
+    # Mudança fora desta pasta (no site, por exemplo) não refaz a API.
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/servidor.mjs
+    healthCheckPath: /api/saude
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Endereço do site que pode usar esta API e que aparece nos e-mails.
+      - key: URL_DO_APP
+        value: https://ari-alvessk.github.io/App-Finan-as/
+      # O Render pergunta este valor na criação. Ele aparece no Atlas em Connect > Drivers.
+      - key: MONGODB_URI
+        sync: false
+
+# Extras opcionais. O app funciona sem eles. Para ligar, crie no Render em Environment > Add:
+#   CADASTRO_ABERTO=false        ninguém novo consegue criar conta
+#   ANTHROPIC_API_KEY            deixa o assistente mais esperto e lê foto de cupom e PDF (é pago, por uso)
+#   BREVO_API_KEY ou RESEND_API_KEY, junto com EMAIL_REMETENTE: manda e-mail para quem esqueceu a senha
+# A lista completa, explicada, está em backend/.env.exemplo.

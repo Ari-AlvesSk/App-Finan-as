@@ -1,0 +1,74 @@
+.credito {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}
+.credito-topo,
+.credito-adicional {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: var(--e1) var(--e3);
+}
+.credito-topo h2,
+.credito-adicional > span:not(.banco) {
+  flex: 1 1 4rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.credito-topo h2 {
+  font-size: var(--txt-medio);
+}
+.credito-topo small,
+.credito-adicional small {
+  display: block;
+  font-size: var(--txt-rotulo);
+  font-weight: var(--peso-normal);
+  letter-spacing: 0;
+  color: var(--tinta-2);
+}
+.credito-adicional {
+  padding-top: var(--e2);
+  border-top: var(--traco) solid var(--linha);
+}
+.credito-fatura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--raio-p);
+  color: inherit;
+  text-decoration: none;
+}
+.credito-fatura b {
+  font-size: var(--txt-numero);
+  line-height: 1.25;
+}
+.credito-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1) var(--e2);
+}
+.credito-limite {
+  display: grid;
+  gap: var(--e2);
+}
+.credito-total {
+  padding: var(--e2) 0 var(--e4);
+  font-size: var(--txt-pequeno);
+  color: var(--tinta-2);
+}
+.fatura-quando {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e1) var(--e2);
+  padding-top: var(--e1);
+}
+.tudo-pago {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  color: var(--bom);
+}

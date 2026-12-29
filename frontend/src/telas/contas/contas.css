@@ -1,0 +1,6 @@
+.conta-quem {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  padding-top: var(--e1);
+}

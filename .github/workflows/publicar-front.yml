@@ -1,0 +1,80 @@
+# Testa, monta e publica o site no GitHub Pages.
+# Roda sozinho quando algo muda em frontend/, ou pelo botão "Run workflow" na aba Actions.
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/publicar-front.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez, sem cortar a que já começou.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    name: Testar e montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      ligado: ${{ steps.pages.outputs.ligado }}
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar
+        run: npm ci
+      - name: Testar
+        run: npm test
+      - name: Conferir os tipos e montar
+        run: npm run build
+      # Antes de ligar o Pages em Settings, testa e monta, mas não tenta publicar.
+      - name: Ver se o GitHub Pages está ligado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          resposta=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>&1) || true
+          case "$resposta" in
+            workflow) echo "ligado=sim" >> "$GITHUB_OUTPUT" ;;
+            legacy | *"HTTP 404"*) echo "::notice::O site ainda não foi publicado. Em Settings, Pages, escolha a fonte GitHub Actions e rode de novo." ;;
+            *) echo "::error::Não deu para ver o GitHub Pages: $resposta"; exit 1 ;;
+          esac
+      - if: steps.pages.outputs.ligado == 'sim'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - if: steps.pages.outputs.ligado == 'sim'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: frontend/dist
+
+  publicar:
+    name: Publicar
+    needs: montar
+    if: needs.montar.outputs.ligado == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - id: publicacao
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

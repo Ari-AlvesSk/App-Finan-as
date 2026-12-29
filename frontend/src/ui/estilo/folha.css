@@ -1,0 +1,141 @@
+/* A página de trás não rola enquanto há uma janela aberta. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.folha {
+  /* Até onde vai o que rola de lado aqui dentro. */
+  --beira: var(--e5);
+  position: fixed;
+  inset: auto 0 var(--teclado, 0px);
+  width: 100%;
+  max-width: none;
+  max-height: calc(var(--altura-visivel, 100dvh) - var(--e6));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-folha) var(--raio-folha) 0 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  overflow: hidden;
+  animation: folha-sobe var(--medio) var(--curva);
+}
+.folha[open] {
+  display: flex;
+}
+.folha::backdrop {
+  background: var(--veu);
+  animation: aparece var(--medio);
+}
+.folha-saindo {
+  animation: folha-desce var(--rapido) ease-in forwards;
+}
+.folha-saindo::backdrop {
+  opacity: 0;
+  transition: opacity var(--rapido);
+}
+.folha-caixa {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+.folha-caixa::before {
+  content: '';
+  flex: none;
+  width: 2.625rem;
+  height: 0.3125rem;
+  margin: 0.625rem auto 0;
+  border-radius: var(--raio-total);
+  background: var(--linha);
+}
+.folha-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  padding: var(--e2) var(--e2) var(--e1) var(--e5);
+}
+.folha-topo h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--txt-grande);
+  overflow-wrap: anywhere;
+}
+.folha-miolo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--e2) var(--e5) var(--e5);
+}
+.folha-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  padding: var(--e3) var(--e5) calc(var(--e4) + env(safe-area-inset-bottom));
+  border-top: var(--traco) solid var(--linha);
+}
+.folha-rodape > .botao {
+  flex: 1 1 auto;
+}
+@keyframes folha-sobe {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes folha-desce {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .folha {
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100dvh - var(--e12));
+    border-radius: var(--raio-folha);
+    animation-name: janela-abre;
+  }
+  .folha-pequena {
+    width: 26rem;
+  }
+  .folha-normal {
+    width: 32rem;
+  }
+  .folha-larga {
+    width: 46rem;
+  }
+  .folha-saindo {
+    animation-name: janela-fecha;
+  }
+  .folha-caixa::before {
+    display: none;
+  }
+  .folha-topo {
+    padding: var(--e4) var(--e3) var(--e1) var(--e6);
+  }
+  .folha-miolo {
+    padding: var(--e2) var(--e6) var(--e6);
+  }
+  .folha-rodape {
+    padding: var(--e3) var(--e6) var(--e5);
+  }
+  @keyframes janela-abre {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+  @keyframes janela-fecha {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}

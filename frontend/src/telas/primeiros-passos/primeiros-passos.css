@@ -1,0 +1,176 @@
+.passos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.passos-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: var(--e3) var(--margem);
+}
+.passos-topo > img {
+  flex: none;
+}
+.passos-andar {
+  flex: 1;
+  display: grid;
+  gap: var(--e1);
+  min-width: 0;
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+/* Fica no canto mais claro do fundo: na cor de destaque a letra perderia leitura. */
+.passos-topo > .botao-discreto {
+  color: var(--tinta);
+}
+.passos-tracos {
+  display: grid;
+  grid-template-columns: repeat(var(--quantos), minmax(0, 1fr));
+  gap: var(--e1);
+}
+.passos-tracos > i {
+  height: 0.375rem;
+  border-radius: var(--raio-total);
+  background: var(--cartao-3);
+  transition: background-color var(--medio);
+}
+.passos-tracos > .passos-traco-feito {
+  background: var(--barra);
+}
+.passos-meio {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--e6);
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: var(--e5) var(--margem) calc(var(--e8) + env(safe-area-inset-bottom));
+}
+.passos-pergunta {
+  display: grid;
+  gap: var(--e2);
+}
+.passos-pergunta h1 {
+  font-size: var(--txt-titulo);
+}
+.passos-ola {
+  margin-bottom: var(--e2);
+  color: var(--tinta-2);
+  overflow-wrap: anywhere;
+}
+.passos-ola b {
+  color: var(--tinta);
+}
+.passos-pergunta h1:focus {
+  outline: none;
+}
+/* ----- Respostas grandes ----- */
+.passos-respostas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--e3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.passos-resposta {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--e4);
+  min-height: 9.5rem;
+  padding: var(--e4);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--cartao-beira);
+  cursor: pointer;
+  transition: background-color var(--rapido), box-shadow var(--rapido);
+}
+.passos-resposta > .icone {
+  color: var(--destaque);
+}
+.passos-resposta > span > * {
+  display: block;
+}
+.passos-resposta b {
+  font-size: var(--txt-medio);
+}
+.passos-resposta small {
+  margin-top: var(--e1);
+  font-size: var(--txt-rotulo);
+  line-height: 1.35;
+  color: var(--tinta-2);
+}
+.passos-resposta input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.passos-resposta:has(input:checked) {
+  background: var(--destaque-fundo);
+  box-shadow: inset 0 0 0 2px var(--destaque);
+}
+.passos-resposta:has(input:checked) small {
+  color: var(--tinta);
+}
+.passos-resposta:has(input:focus-visible) {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+.passos-conta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--e2) var(--e4) var(--e4);
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+.passos-conta-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2);
+}
+.passos-conta-topo > .campo {
+  flex: 1;
+}
+.passos-conta-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--e3);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .passos-meio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    column-gap: var(--e16);
+    max-width: 66rem;
+    padding-top: var(--e12);
+  }
+  .passos-pergunta {
+    align-content: start;
+    align-self: start;
+    gap: var(--e4);
+  }
+  .passos-pergunta h1 {
+    font-size: var(--txt-heroi);
+    line-height: 1.1;
+    letter-spacing: var(--aperto-numero);
+  }
+  .passos-pergunta p {
+    max-width: 26rem;
+    font-size: var(--txt-medio);
+  }
+}

@@ -1,0 +1,135 @@
+@import '@fontsource-variable/sora/wght.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--fundo-topo);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--tinta) 36%, transparent) transparent;
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--letra);
+  font-size: var(--txt-normal);
+  font-weight: var(--peso-normal);
+  line-height: 1.45;
+  color: var(--tinta);
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+/* O fundo do app: um degradê vivo, parado, com um véu por cima para a leitura. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  /* A altura maior: não muda quando a barra do navegador some. */
+  height: 100lvh;
+  background: var(--veu-do-fundo), var(--fundo-vivo);
+  pointer-events: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--peso-forte);
+  line-height: 1.25;
+  letter-spacing: var(--aperto);
+  text-wrap: balance;
+}
+p,
+li,
+small {
+  text-wrap: pretty;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: var(--destaque);
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+b,
+strong {
+  font-weight: var(--peso-forte);
+}
+::placeholder {
+  color: var(--tinta-2);
+  opacity: 1;
+}
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Só para leitor de tela. */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.abertura {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--e4);
+  padding: var(--e6);
+  color: var(--tinta-2);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

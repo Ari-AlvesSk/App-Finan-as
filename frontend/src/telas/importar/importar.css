@@ -1,0 +1,73 @@
+.soltar {
+  display: grid;
+  justify-items: center;
+  gap: var(--e4);
+  padding: var(--e8) var(--e4);
+  border: var(--traco-campo) dashed var(--borda-campo);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  text-align: center;
+}
+.soltar-sobre {
+  border-style: solid;
+  background: var(--destaque-fundo);
+}
+.soltar p {
+  display: grid;
+  gap: var(--e1);
+}
+.soltar b {
+  font-size: var(--txt-medio);
+}
+
+.arquivo {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+.arquivo > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.arquivo + .somas {
+  margin-top: var(--e4);
+}
+
+.puladas {
+  display: grid;
+  gap: var(--e1);
+  margin-top: var(--e2);
+  font-size: var(--txt-pequeno);
+  overflow-wrap: anywhere;
+}
+
+/* As primeiras linhas do arquivo: rolam de lado dentro da caixa, nunca a página. */
+.amostra {
+  overflow-x: auto;
+  border-radius: var(--raio-p);
+  background: var(--cartao-2);
+}
+.amostra table {
+  border-collapse: collapse;
+  font-size: var(--txt-rotulo);
+  white-space: nowrap;
+}
+.amostra :is(th, td) {
+  max-width: 14rem;
+  padding: var(--e2) var(--e3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.amostra tr + tr,
+.amostra tbody {
+  border-top: var(--traco) solid var(--linha);
+}
+
+/* A barra de importar cobre o fim da lista: a página guarda o lugar dela. */
+.conferir {
+  padding-bottom: var(--e8);
+}
+.original {
+  overflow-wrap: anywhere;
+}

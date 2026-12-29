@@ -1,0 +1,11 @@
+/* O kit inteiro entra de uma vez: assim a ordem é sempre a mesma e nenhuma tela fica sem o estilo de uma peça. */
+@import './botao.css';
+@import './pecas.css';
+@import './dinheiro.css';
+@import './campos.css';
+@import './escolhas.css';
+@import './aparencia.css';
+@import './estados.css';
+@import './folha.css';
+@import './avisos.css';
+@import './vidro.css';

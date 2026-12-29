@@ -1,0 +1,47 @@
+.anotar {
+  gap: var(--e5);
+}
+.quando {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}
+.parecidos {
+  display: grid;
+  margin-top: var(--e2);
+  border-radius: var(--raio-p);
+  background: var(--cartao);
+}
+.parecidos li + li {
+  border-top: var(--traco) solid var(--linha);
+}
+.parecidos button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  width: 100%;
+  min-height: var(--toque);
+  padding-inline: var(--e4);
+}
+.parecidos button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.parecidos small {
+  flex: none;
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.anotar-mais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e1);
+  min-height: var(--toque);
+  font-size: var(--txt-pequeno);
+  font-weight: var(--peso-forte);
+  color: var(--destaque);
+}

@@ -1,0 +1,404 @@
+/*
+ * Tokens do visual. Cor, letra, espaço, canto e movimento só existem aqui: as telas usam estes
+ * nomes, nunca o valor.
+ *
+ * São três camadas:
+ *   1. o fundo: um degradê vivo (--fundo-vivo) com um véu por cima (--veu-do-fundo), para a leitura;
+ *   2. o conteúdo: cartões translúcidos (--cartao), sem desfoque;
+ *   3. os controles: menu, botões, pílulas e avisos, de vidro (ui/estilo/vidro.css).
+ *
+ * A letra é branca (--tinta e --tinta-2) com uma só cor de destaque (--destaque). Alerta usa essa
+ * mesma cor e sempre vem com palavra ou ícone. --marca é preenchimento, com --marca-tinta por cima.
+ *
+ * Duas cores prontas: a vermelha (padrão) e a grafite, ligada por <html data-cor="grafite">.
+ */
+
+:root {
+  /* ----- Letra ----- */
+  --letra: 'Sora Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+
+  --txt-mini: 0.75rem;
+  --txt-rotulo: 0.8125rem;
+  --txt-pequeno: 0.875rem;
+  --txt-normal: 0.9375rem;
+  --txt-medio: 1.0625rem;
+  --txt-grande: 1.25rem;
+  --txt-titulo: 1.5625rem;
+  --txt-numero: 1.8125rem;
+  --txt-heroi: 2.5625rem;
+  --aperto: -0.02em;
+  --aperto-numero: -0.045em;
+
+  /* ----- Espaço ----- */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.25rem;
+  --e6: 1.5rem;
+  --e8: 2rem;
+  --e10: 2.5rem;
+  --e12: 3rem;
+  --e16: 4rem;
+
+  /* ----- Canto ----- */
+  --raio: 1.25rem;
+  --raio-p: 0.875rem;
+  --raio-mini: 0.375rem;
+  --raio-barra: 2rem;
+  --raio-folha: 1.75rem;
+  --raio-total: 999px;
+
+  /* ----- Medida ----- */
+  --toque: 2.75rem;
+  --altura-campo: 3.25rem;
+  --altura-botao: 3.375rem;
+  --largura-menu: 16rem;
+  --largura-tela: 74rem;
+  --largura-leitura: 42rem;
+  --margem: 1rem;
+  /* Espaço que a barra de baixo ocupa no celular. */
+  --altura-barra: 6.5rem;
+  --traco: 1px;
+  --traco-campo: 1.5px;
+
+  /* ----- Marca: o desenho do ícone, igual em qualquer tema e cor ----- */
+  --marca-fundo: linear-gradient(135deg, #ff4b5c, #d01f35 50%, #8d0c20);
+  --marca-desenho: #ffffff;
+  /* As amostras da escolha de cor. */
+  --amostra-vermelho: linear-gradient(135deg, #ff4b5c, #7a0f20);
+  --amostra-grafite: linear-gradient(135deg, #a9bbdb, #212b3d);
+
+  /* ----- Movimento ----- */
+  --rapido: 0.14s;
+  --medio: 0.26s;
+  --curva: cubic-bezier(0.2, 0.85, 0.3, 1);
+
+  /* ----- Camada ----- */
+  --z-barra: 20;
+  --z-faixa: 30;
+}
+
+/* ----- Escuro: o tema padrão ----- */
+:root,
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: #16070c;
+  /* A cor média do alto da tela: barra do navegador e o que aparece ao puxar a página. */
+  --fundo-topo: #691620;
+  --fundo-vivo:
+    radial-gradient(62% 40% at 92% 0%, #ff4b50, rgb(255 75 80 / 0.62) 32%, rgb(255 75 80 / 0.2) 66%, transparent),
+    radial-gradient(58% 38% at 0% 16%, #e0163c, rgb(224 22 60 / 0.62) 32%, rgb(224 22 60 / 0.2) 66%, transparent),
+    radial-gradient(66% 40% at 104% 60%, #c81a34, rgb(200 26 52 / 0.62) 32%, rgb(200 26 52 / 0.2) 66%, transparent),
+    radial-gradient(74% 44% at 8% 102%, #ff5334, rgb(255 83 52 / 0.62) 32%, rgb(255 83 52 / 0.2) 66%, transparent),
+    #7a0f20;
+  --veu-do-fundo: linear-gradient(rgb(13 4 7 / 0.43), rgb(13 4 7 / 0.54) 40%, rgb(13 4 7 / 0.58));
+  /* Sombra que o conteúdo ganha ao passar atrás do menu. */
+  --veu-do-menu: linear-gradient(transparent, rgb(13 4 7 / 0.62));
+
+  --cartao: rgb(26 10 16 / 0.56);
+  --cartao-2: rgb(255 255 255 / 0.1);
+  --cartao-3: rgb(255 255 255 / 0.18);
+  /* Para o que fica por cima de outra coisa e não pode deixar ver atrás. */
+  --cartao-solido: #2a1218;
+  --cartao-beira: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 26px rgb(0 0 0 / 0.16);
+  --campo: rgb(0 0 0 / 0.28);
+  --folha: #210e14;
+  --folha-luz: rgb(255 61 83 / 0.34);
+  --folha-cartao: rgb(255 255 255 / 0.08);
+
+  --tinta: #ffffff;
+  --tinta-2: #d8ccd0;
+  --linha: rgb(255 255 255 / 0.13);
+  --borda-campo: rgb(255 255 255 / 0.5);
+
+  --marca: #d01f35;
+  --marca-tinta: #ffffff;
+  --destaque: #ffa0a8;
+  --destaque-fundo: rgb(255 72 92 / 0.26);
+  --barra: #ffffff;
+  --ladrilho: rgb(255 255 255 / 0.11);
+
+  /* O bloco do número principal e as formas dentro dele. */
+  --bloco: linear-gradient(125deg, #cf2038, #b3142b);
+  --bloco-claro: #f2475b;
+  --bloco-escuro: #8d0c20;
+  --bloco-tinta: #ffffff;
+  --bloco-tinta-2: #ffe9ea;
+  /* O vidro em cima dele leva um tom escuro, para a letra branca continuar fácil de ler. */
+  --bloco-vidro: linear-gradient(rgb(48 2 12 / 0.16), rgb(48 2 12 / 0.32));
+
+  /* Vidro. O tom, o fio de luz da beira, a luz do toque e a sombra. "cheio" é para navegador sem desfoque. */
+  --vidro: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.1));
+  --vidro-cheio: #5a3b43;
+  --vidro-denso: linear-gradient(rgb(70 40 49 / 0.5), rgb(36 16 22 / 0.58));
+  --vidro-denso-cheio: #321a21;
+  --vidro-cor: linear-gradient(rgb(238 58 80 / 0.92), rgb(196 24 44 / 0.94) 62%);
+  --vidro-beira: linear-gradient(155deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.3) 26%, rgb(255 255 255 / 0.2) 62%, rgb(255 255 255 / 0.62));
+  --vidro-luz: inset 0 1px 1px rgb(255 255 255 / 0.28), inset 0 0 14px rgb(255 255 255 / 0.07);
+  --vidro-sombra: 0 6px 20px rgb(0 0 0 / 0.26);
+  --vidro-toque: rgb(255 255 255 / 0.62);
+  --vidro-tinta: #f1e8ea;
+  /* O que está escolhido dentro de uma peça de vidro: um tom liso, nunca outro vidro. */
+  --vidro-escolhido: rgb(255 255 255 / 0.18);
+
+  --ruim: var(--destaque);
+  --ruim-fundo: rgb(255 72 92 / 0.3);
+  --ruim-cheio: #ff5267;
+  --atencao: var(--destaque);
+  --atencao-fundo: rgb(255 72 92 / 0.18);
+  --atencao-cheio: #ff5267;
+  --bom: var(--tinta);
+  --bom-fundo: rgb(255 255 255 / 0.15);
+  --info: var(--tinta);
+  --info-fundo: rgb(255 255 255 / 0.11);
+
+  /* Séries dos gráficos: a (o assunto), b (a outra, neutra) e fundo (para comparar). */
+  --grafico-a: #ff5267;
+  --grafico-b: #ffffff;
+  --grafico-fundo: #a08d93;
+
+  --veu: rgb(10 3 5 / 0.66);
+  --aviso-tinta: #ffffff;
+  --aviso-botao: rgb(255 255 255 / 0.17);
+  --sobre-banco: #ffffff;
+
+  --cat-cinza: #c3bcc0;
+  --cat-vermelho: #ff8f86;
+  --cat-laranja: #ffa974;
+  --cat-ambar: #f5bf6b;
+  --cat-amarelo: #e8d46c;
+  --cat-lima: #bfd978;
+  --cat-verde: #8fd598;
+  --cat-esmeralda: #77d6b5;
+  --cat-turquesa: #7bd2de;
+  --cat-azul: #93b8ff;
+  --cat-anil: #aeb2ff;
+  --cat-violeta: #cba9ff;
+  --cat-rosa: #ff9fd0;
+  --cat-marrom: #d8b092;
+  --cat-cinza-fundo: var(--ladrilho);
+  --cat-vermelho-fundo: var(--ladrilho);
+  --cat-laranja-fundo: var(--ladrilho);
+  --cat-ambar-fundo: var(--ladrilho);
+  --cat-amarelo-fundo: var(--ladrilho);
+  --cat-lima-fundo: var(--ladrilho);
+  --cat-verde-fundo: var(--ladrilho);
+  --cat-esmeralda-fundo: var(--ladrilho);
+  --cat-turquesa-fundo: var(--ladrilho);
+  --cat-azul-fundo: var(--ladrilho);
+  --cat-anil-fundo: var(--ladrilho);
+  --cat-violeta-fundo: var(--ladrilho);
+  --cat-rosa-fundo: var(--ladrilho);
+  --cat-marrom-fundo: var(--ladrilho);
+}
+
+/* ----- Claro ----- */
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --fundo: #fbeeee;
+  --fundo-topo: #ffd7dc;
+  --fundo-vivo:
+    radial-gradient(62% 40% at 92% 0%, #ff5a6e, rgb(255 90 110 / 0.62) 32%, rgb(255 90 110 / 0.2) 66%, transparent),
+    radial-gradient(58% 38% at 0% 16%, #ff8fae, rgb(255 143 174 / 0.62) 32%, rgb(255 143 174 / 0.2) 66%, transparent),
+    radial-gradient(66% 40% at 104% 60%, #ff9a9a, rgb(255 154 154 / 0.62) 32%, rgb(255 154 154 / 0.2) 66%, transparent),
+    radial-gradient(74% 44% at 8% 102%, #ff7a66, rgb(255 122 102 / 0.62) 32%, rgb(255 122 102 / 0.2) 66%, transparent),
+    #ffd9dc;
+  --veu-do-fundo: linear-gradient(rgb(255 248 248 / 0.6), rgb(255 248 248 / 0.78) 40%, rgb(255 248 248 / 0.82));
+  --veu-do-menu: linear-gradient(transparent, rgb(255 244 244 / 0.7));
+
+  --cartao: rgb(255 255 255 / 0.74);
+  --cartao-2: rgb(90 20 34 / 0.09);
+  --cartao-3: rgb(90 20 34 / 0.15);
+  --cartao-solido: #ffffff;
+  --cartao-beira: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 1px rgb(120 30 46 / 0.06), 0 8px 24px rgb(120 30 46 / 0.08);
+  --campo: rgb(255 255 255 / 0.72);
+  --folha: #fff6f6;
+  --folha-luz: rgb(255 110 128 / 0.3);
+  --folha-cartao: rgb(255 255 255 / 0.85);
+
+  --tinta: #1f1013;
+  --tinta-2: #5f4b51;
+  --linha: rgb(90 20 34 / 0.14);
+  --borda-campo: #8a7077;
+
+  --marca: #c4182c;
+  --destaque: #a90f24;
+  --destaque-fundo: rgb(214 30 54 / 0.14);
+  --barra: #3b2329;
+  --ladrilho: rgb(90 20 34 / 0.08);
+
+  --vidro: linear-gradient(rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.46));
+  --vidro-cheio: #ffffff;
+  --vidro-denso: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 250 250 / 0.56));
+  --vidro-denso-cheio: #fff6f6;
+  --vidro-cor: linear-gradient(rgb(222 42 64 / 0.94), rgb(184 18 38 / 0.95) 62%);
+  --vidro-beira: linear-gradient(155deg, #fff, rgb(255 255 255 / 0.75) 26%, rgb(150 60 76 / 0.24) 62%, #fff);
+  --vidro-luz: inset 0 1px 1px #fff;
+  --vidro-sombra: 0 6px 18px rgb(120 30 46 / 0.16), 0 0 0 0.5px rgb(120 30 46 / 0.14);
+  --vidro-toque: rgb(255 255 255 / 0.95);
+  --vidro-tinta: #46343a;
+  --vidro-escolhido: rgb(120 24 42 / 0.13);
+
+  --ruim-fundo: rgb(214 30 54 / 0.16);
+  --ruim-cheio: #d32a3f;
+  --atencao-fundo: rgb(214 30 54 / 0.1);
+  --atencao-cheio: #d32a3f;
+  --bom-fundo: rgb(90 20 34 / 0.1);
+  --info-fundo: rgb(90 20 34 / 0.08);
+
+  --grafico-a: #d32a3f;
+  --grafico-b: #3b2329;
+  --grafico-fundo: #a18a90;
+
+  --veu: rgb(40 12 18 / 0.45);
+  --aviso-tinta: var(--tinta);
+  --aviso-botao: rgb(90 20 34 / 0.1);
+
+  --cat-cinza: #5b5458;
+  --cat-vermelho: #b3281c;
+  --cat-laranja: #a4470f;
+  --cat-ambar: #875200;
+  --cat-amarelo: #6f5c00;
+  --cat-lima: #4c6612;
+  --cat-verde: #2b6a35;
+  --cat-esmeralda: #0f674d;
+  --cat-turquesa: #0d6470;
+  --cat-azul: #2456a6;
+  --cat-anil: #454db0;
+  --cat-violeta: #6b3cae;
+  --cat-rosa: #9d2b6c;
+  --cat-marrom: #734d33;
+}
+
+/* ----- Grafite: a mesma casa, sem cor. Só o alerta continua vermelho. ----- */
+:root[data-cor='grafite'] {
+  --fundo: #0a0c10;
+  --fundo-topo: #282f3b;
+  --fundo-vivo:
+    radial-gradient(62% 40% at 92% 0%, #a9bbdb, rgb(169 187 219 / 0.62) 32%, rgb(169 187 219 / 0.2) 66%, transparent),
+    radial-gradient(58% 38% at 0% 16%, #5a6f99, rgb(90 111 153 / 0.62) 32%, rgb(90 111 153 / 0.2) 66%, transparent),
+    radial-gradient(66% 40% at 104% 60%, #6f82a8, rgb(111 130 168 / 0.62) 32%, rgb(111 130 168 / 0.2) 66%, transparent),
+    radial-gradient(74% 44% at 8% 102%, #8b9dbf, rgb(139 157 191 / 0.62) 32%, rgb(139 157 191 / 0.2) 66%, transparent),
+    #212b3d;
+  --veu-do-fundo: linear-gradient(rgb(6 8 11 / 0.57), rgb(6 8 11 / 0.67) 40%, rgb(6 8 11 / 0.7));
+  --veu-do-menu: linear-gradient(transparent, rgb(6 8 11 / 0.64));
+
+  --cartao: rgb(13 16 21 / 0.56);
+  --cartao-solido: #1b2028;
+  --folha: #14181f;
+  --folha-luz: rgb(147 165 196 / 0.3);
+
+  --tinta-2: #ccd1d9;
+  --marca: #f3f5f8;
+  --marca-tinta: #101318;
+  --destaque: #ffffff;
+  --destaque-fundo: rgb(255 255 255 / 0.17);
+
+  --bloco: linear-gradient(125deg, #323c4d, #232a37);
+  --bloco-claro: #5f6f8b;
+  --bloco-escuro: #151a23;
+  --bloco-tinta-2: #d5dae3;
+  --bloco-vidro: linear-gradient(rgb(8 12 20 / 0.12), rgb(8 12 20 / 0.3));
+
+  --vidro-cheio: #3c434f;
+  --vidro-denso: linear-gradient(rgb(52 60 74 / 0.5), rgb(20 24 31 / 0.58));
+  --vidro-denso-cheio: #20262f;
+  --vidro-cor: linear-gradient(rgb(255 255 255 / 0.96), rgb(222 227 235 / 0.94) 62%);
+  --vidro-tinta: #e6e9ee;
+
+  --ruim: #ff9ca4;
+  --atencao: #ff9ca4;
+
+  --grafico-a: #ffffff;
+  --grafico-b: #8a99b3;
+  --grafico-fundo: #6d7889;
+
+  --veu: rgb(4 5 8 / 0.68);
+}
+:root[data-cor='grafite'][data-tema='claro'] {
+  --fundo: #eff1f5;
+  --fundo-topo: #e1e7f2;
+  --fundo-vivo:
+    radial-gradient(62% 40% at 92% 0%, #8fa5cc, rgb(143 165 204 / 0.62) 32%, rgb(143 165 204 / 0.2) 66%, transparent),
+    radial-gradient(58% 38% at 0% 16%, #b4c3dc, rgb(180 195 220 / 0.62) 32%, rgb(180 195 220 / 0.2) 66%, transparent),
+    radial-gradient(66% 40% at 104% 60%, #a3b3d0, rgb(163 179 208 / 0.62) 32%, rgb(163 179 208 / 0.2) 66%, transparent),
+    radial-gradient(74% 44% at 8% 102%, #9fb2d2, rgb(159 178 210 / 0.62) 32%, rgb(159 178 210 / 0.2) 66%, transparent),
+    #dfe5ef;
+  --veu-do-fundo: linear-gradient(rgb(248 250 253 / 0.6), rgb(248 250 253 / 0.76) 40%, rgb(248 250 253 / 0.8));
+  --veu-do-menu: linear-gradient(transparent, rgb(244 246 250 / 0.7));
+
+  --cartao: rgb(255 255 255 / 0.74);
+  --cartao-2: rgb(24 34 54 / 0.09);
+  --cartao-3: rgb(24 34 54 / 0.15);
+  --cartao-solido: #ffffff;
+  --cartao-beira: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 1px rgb(24 34 54 / 0.06), 0 8px 24px rgb(24 34 54 / 0.08);
+  --folha: #f7f9fc;
+  --folha-luz: rgb(143 165 204 / 0.34);
+
+  --tinta: #12161d;
+  --tinta-2: #4d5563;
+  --linha: rgb(24 34 54 / 0.14);
+  --borda-campo: #747d8c;
+  --marca: #1f2530;
+  --marca-tinta: #ffffff;
+  --destaque: #1f2530;
+  --destaque-fundo: rgb(24 34 54 / 0.12);
+  --barra: #232a36;
+  --ladrilho: rgb(24 34 54 / 0.08);
+
+  --vidro-cheio: #ffffff;
+  --vidro-denso: linear-gradient(rgb(255 255 255 / 0.7), rgb(248 250 253 / 0.56));
+  --vidro-denso-cheio: #f7f9fc;
+  --vidro-cor: linear-gradient(rgb(58 66 80 / 0.94), rgb(26 31 41 / 0.95) 62%);
+  --vidro-beira: linear-gradient(155deg, #fff, rgb(255 255 255 / 0.75) 26%, rgb(24 34 54 / 0.22) 62%, #fff);
+  --vidro-sombra: 0 6px 18px rgb(24 34 54 / 0.16), 0 0 0 0.5px rgb(24 34 54 / 0.14);
+  --vidro-tinta: #39414e;
+  --vidro-escolhido: rgb(24 34 54 / 0.12);
+
+  --ruim: #b01a2c;
+  --atencao: #b01a2c;
+  --bom-fundo: rgb(24 34 54 / 0.1);
+  --info-fundo: rgb(24 34 54 / 0.08);
+
+  --grafico-a: #232a36;
+  --grafico-b: #7486a6;
+  --grafico-fundo: #97a1b1;
+
+  --veu: rgb(14 20 32 / 0.45);
+  --aviso-botao: rgb(24 34 54 / 0.1);
+}
+
+/* Quem pede menos transparência ou mais contraste recebe fundo e cartão de cor cheia. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root:root:root {
+    --fundo-vivo: none;
+    --veu-do-fundo: none;
+    --veu-do-menu: linear-gradient(transparent, var(--fundo) 60%);
+    --cartao: var(--cartao-solido);
+    --vidro: var(--vidro-cheio);
+    --vidro-denso: var(--vidro-denso-cheio);
+    --vidro-cor: var(--marca);
+  }
+}
+
+/* No computador os números crescem e as folgas aumentam. */
+@media (min-width: 64rem) {
+  :root {
+    --txt-numero: 2.25rem;
+    --txt-heroi: 3.5rem;
+    --margem: 2rem;
+    --altura-barra: 2rem;
+  }
+}
+
+@media (max-width: 22.4rem) {
+  :root {
+    --txt-heroi: 2.125rem;
+    --txt-numero: 1.5rem;
+    --margem: 0.875rem;
+  }
+}

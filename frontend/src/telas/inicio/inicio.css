@@ -1,0 +1,269 @@
+/* O cumprimento já é o título: o "Início" fica só para o leitor de tela. */
+.inicio > .pagina-topo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.inicio-ola {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 3.5rem;
+}
+.inicio-ola p {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.inicio-ola p > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inicio-ola b {
+  font-size: var(--txt-medio);
+}
+.inicio > .cartao {
+  margin-block: var(--e3);
+}
+.inicio-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+}
+
+.inicio-agora,
+.inicio-olho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--e4);
+}
+.inicio-agora {
+  gap: var(--e3);
+}
+
+/* ----- Conta nova: a primeira coisa a fazer ----- */
+.inicio-primeiro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--e4);
+}
+.comeco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--e2);
+}
+.comeco h2 {
+  font-size: var(--txt-grande);
+}
+.comeco > p {
+  color: var(--tinta-2);
+}
+.comeco-botao {
+  margin-top: var(--e3);
+}
+.comeco-frase {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--toque);
+  font-size: var(--txt-pequeno);
+  color: var(--tinta-2);
+}
+.comeco-frase b {
+  color: var(--tinta);
+}
+@media (hover: hover) {
+  .comeco-frase:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.comeco-forte {
+  padding: var(--e6) var(--e5) var(--e4);
+  border-radius: 1.5rem;
+  color: var(--bloco-tinta);
+}
+.comeco-forte h2 {
+  font-size: var(--txt-titulo);
+}
+.comeco-forte > p,
+.comeco-forte .comeco-frase {
+  color: var(--bloco-tinta-2);
+}
+.comeco-forte .comeco-frase b {
+  color: var(--bloco-tinta);
+}
+.inicio-chegando {
+  margin-top: var(--e3);
+}
+.comeco-forte {
+  background:
+    /* A forma clara fica acima do título: letra branca em cima dela não se lê bem. */
+    radial-gradient(circle at var(--bola, 97% -4.5rem), var(--bloco-claro) 0 5.75rem, transparent 5.8125rem),
+    radial-gradient(circle at 74% 122%, var(--bloco-escuro) 0 7rem, transparent 7.0625rem),
+    var(--bloco);
+  box-shadow: var(--cartao-beira);
+}
+/* Em cima do bloco colorido a ação principal inverte: placa clara, letra na cor do bloco. */
+.comeco-forte .comeco-botao {
+  min-height: var(--altura-botao);
+  background: var(--bloco-tinta);
+  color: var(--bloco-escuro);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.comeco-forte :focus-visible {
+  outline-color: var(--bloco-tinta);
+}
+.proximos-andar {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e2) 0 var(--e1);
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.proximos-andar > .barra {
+  flex: 1;
+  height: 0.375rem;
+}
+
+/* O bloco do número principal. As formas do fundo dão ao vidro do botão o que entortar. */
+.pode-gastar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e4);
+  border-radius: 1.5rem;
+  color: var(--bloco-tinta);
+  background:
+    radial-gradient(circle at 92% -26%, var(--bloco-claro) 0 4.75rem, transparent 4.8125rem),
+    radial-gradient(circle at 66% 146%, var(--bloco-escuro) 0 5.25rem, transparent 5.3125rem),
+    radial-gradient(circle at 104% 118%, var(--bloco-claro) 0 2.75rem, transparent 2.8125rem),
+    var(--bloco);
+}
+.pode-gastar > p {
+  flex: 1 1 9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.pode-gastar > p > span,
+.pode-gastar > p > small {
+  font-size: var(--txt-rotulo);
+  color: var(--bloco-tinta-2);
+}
+.pode-gastar > p > b {
+  font-size: var(--txt-numero);
+  line-height: 1.2;
+}
+.pode-gastar-botao {
+  --satura: 115%;
+  background: var(--bloco-vidro);
+  color: var(--bloco-tinta);
+}
+.pode-gastar > .botao:focus-visible {
+  outline-color: var(--bloco-tinta);
+}
+/* Não sobra nada: o bloco perde a cor e fala com a cor de aviso. */
+.pode-gastar-falta {
+  background: var(--ruim-fundo);
+  color: var(--tinta);
+}
+.pode-gastar-falta > p > small,
+.pode-gastar-falta > p > span {
+  color: var(--tinta);
+}
+.pode-gastar-falta > p > b {
+  color: var(--ruim);
+}
+.pode-gastar-falta > .pode-gastar-botao {
+  color: var(--tinta);
+}
+
+.inicio-mes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  transition: opacity var(--rapido);
+}
+.inicio-mes[aria-busy='true'] {
+  opacity: 0.6;
+}
+.inicio-limite {
+  grid-column: 1 / -1;
+}
+.inicio-limite {
+  display: grid;
+  gap: var(--e3);
+}
+.inicio-limite-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tudo-certo {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 3.5rem;
+  color: var(--tinta-2);
+}
+.tudo-certo .icone {
+  color: var(--bom);
+}
+.motivos {
+  display: grid;
+  gap: var(--e1);
+}
+
+@media (min-width: 64rem) {
+  .inicio-grade {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--e5);
+    align-items: start;
+  }
+  .inicio-ola .avatar-botao {
+    display: none;
+  }
+  .inicio-saldo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: stretch;
+  }
+  .pode-gastar {
+    padding: var(--e5) var(--e6);
+  }
+  .inicio-olho {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+  .inicio-chegando > .inicio-olho {
+    grid-row: 1;
+  }
+  /* O bloco termina junto com a lista ao lado. */
+  .inicio-chegando > .inicio-primeiro {
+    align-self: stretch;
+    align-content: stretch;
+  }
+  .inicio-chegando .comeco {
+    align-content: center;
+  }
+  .comeco-forte {
+    --bola: 100% -1rem;
+    padding: var(--e8) var(--e8) var(--e6);
+  }
+  .comeco-botao {
+    width: auto;
+  }
+}

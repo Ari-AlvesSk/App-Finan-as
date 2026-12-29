@@ -1,0 +1,17 @@
+.analises {
+  transition: opacity var(--rapido);
+}
+.analises[aria-busy='true'] {
+  opacity: 0.6;
+}
+.em-palavras {
+  display: grid;
+  gap: var(--e2);
+  padding-inline: var(--e1);
+  color: var(--tinta-2);
+}
+.analises-evolucao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}

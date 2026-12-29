@@ -1,0 +1,176 @@
+/*
+ * O vidro do app. Ele existe só na camada dos controles: menu, botões, pílulas e avisos.
+ * Nunca no fundo, nunca num cartão, e nunca vidro em cima de vidro.
+ *
+ * .vidro         peça clara: botão comum, botão do topo
+ * .vidro-cor     tingida com a cor do app: a ação principal e o que está escolhido
+ * .vidro-denso   junto com .vidro, mais escura: tem texto e fica por cima do conteúdo (menu, aviso)
+ * .vidro-parado  junto com .vidro, não reage ao mouse nem ao dedo: para placa grande
+ *
+ * Parada, a peça desfoca 20px. Com o mouse ou o dedo em cima, ui/vidro.ts leva --forca de 0 a 1 com
+ * uma mola: o desfoque abre, a beira entorta o que passa atrás e a luz acompanha o ponto do toque.
+ */
+.vidro,
+.vidro-cor,
+.chip,
+.abas a,
+.segmentos label:has(input:checked) {
+  --forca: 0;
+  position: relative;
+  isolation: isolate;
+  background: var(--vidro-cheio);
+  box-shadow: var(--vidro-luz), var(--vidro-sombra);
+}
+.vidro,
+.vidro-cor,
+.chip,
+.abas a {
+  scale: calc(1 + var(--cresce, 0.045) * var(--forca));
+}
+.vidro-denso {
+  background: var(--vidro-denso-cheio);
+}
+
+/* Fallback seguro: sem desfoque no navegador, valem as cores cheias de cima. */
+@supports ((-webkit-backdrop-filter: blur(20px)) or (backdrop-filter: blur(20px))) {
+  .vidro,
+  .vidro-cor,
+  .chip,
+  .abas a,
+  .segmentos label:has(input:checked) {
+    --desfoque: blur(max(3px, calc(20px - 16px * var(--forca))));
+    background: var(--vidro);
+    -webkit-backdrop-filter: var(--desfoque) saturate(var(--satura, 180%));
+    backdrop-filter: var(--desfoque) saturate(var(--satura, 180%));
+  }
+  .vidro-denso {
+    background: var(--vidro-denso);
+  }
+  /* Só no Chrome, no Edge e no Android, e só enquanto a peça se mexe. */
+  [data-lente] {
+    backdrop-filter: var(--desfoque) var(--lente) saturate(var(--satura, 180%));
+  }
+}
+.vidro-cor,
+.chip[aria-pressed='true'],
+.chip:has(input:checked),
+.abas a[aria-current] {
+  background: var(--vidro-cor);
+  color: var(--marca-tinta);
+}
+
+/* O fio de luz que corre pela beira. */
+.vidro::before,
+.vidro-cor::before,
+.chip::before,
+.abas a::before,
+.segmentos label:has(input:checked)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--vidro-beira);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* A luz embaixo do dedo ou do mouse (--x e --y também vêm de ui/vidro.ts). */
+.vidro::after,
+.vidro-cor::after,
+.chip::after,
+.abas a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle 5.5rem at var(--x, 50%) var(--y, 0%), var(--vidro-toque), transparent);
+  opacity: calc(0.6 * var(--forca));
+  pointer-events: none;
+}
+
+/* ----- Nunca vidro em cima de vidro: dentro de uma peça, o resto é liso ----- */
+.vidro :is(.vidro, .vidro-cor, .chip):not(.folha *) {
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.vidro :is(.vidro, .vidro-cor, .chip):not(.folha *)::before {
+  content: none;
+}
+.vidro .vidro:not(.folha *) {
+  background: var(--vidro-escolhido);
+}
+.vidro .vidro-cor:not(.folha *) {
+  background: var(--marca);
+}
+/* Numa janela o fundo é liso: não há o que desfocar, e o celular agradece. */
+.folha :is(.vidro, .vidro-cor, .chip, .segmentos label:has(input:checked)) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Peça larga cresce menos, para não encostar na borda da tela. */
+.botao-largo,
+.folha-rodape > .botao {
+  --cresce: 0.014;
+}
+.botao-icone {
+  --cresce: 0.1;
+}
+
+/* ----- Superfícies do conteúdo: translúcidas, com a beira clara, sem desfoque ----- */
+.cartao,
+.proposta,
+.veredito,
+.entrada-cartao,
+.passos-conta,
+.pode-gastar,
+.gastos-futuros > summary {
+  box-shadow: var(--cartao-beira);
+}
+/* A janela é sólida: os botões de vidro ficam sobre ela. */
+.folha {
+  --cartao: var(--folha-cartao);
+  --cartao-beira: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  background: radial-gradient(120% 20rem at 88% -5rem, var(--folha-luz), transparent), var(--folha);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 -8px 44px rgb(0 0 0 / 0.34);
+}
+
+/* Quem pede menos animação: a luz só acende e apaga, nada se mexe. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.vidro, .vidro-cor, .chip, .abas a):not(.vidro-parado, :disabled):active::after {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  :is(.vidro, .vidro-cor, .chip, .abas a):not(.vidro-parado, :disabled, :active):hover::after {
+    opacity: 0.28;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .vidro,
+  .vidro-cor,
+  .chip,
+  .abas a,
+  .segmentos label:has(input:checked) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .vidro,
+  .vidro-cor,
+  .chip {
+    border: 1px solid ButtonText;
+  }
+  .vidro::before,
+  .vidro-cor::before,
+  .chip::before {
+    content: none;
+  }
+}

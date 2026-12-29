@@ -1,0 +1,229 @@
+.planejar-vazio {
+  padding: var(--e3) 0;
+}
+
+/* ----- Limites ----- */
+.limites {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.limite {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  padding: var(--e3) 0;
+}
+.limite + .limite {
+  border-top: var(--traco) solid var(--linha);
+}
+.limite-meio {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e1);
+  min-width: 0;
+}
+.limite-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--e3);
+}
+.montar {
+  display: grid;
+}
+.montar li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(7rem, 8.25rem);
+  align-items: center;
+  gap: var(--e3);
+  padding-block: var(--e2);
+}
+.montar li > span:nth-child(2) {
+  display: grid;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.montar small {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+
+/* ----- 50/30/20 ----- */
+.fatia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}
+.fatia-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e2);
+}
+.fatia-topo h2 {
+  font-size: var(--txt-medio);
+}
+.fatia-numero {
+  margin-left: auto;
+  font-size: var(--txt-numero);
+  line-height: 1.2;
+}
+
+/* ----- Calendário ----- */
+.calendario {
+  padding: var(--e3);
+}
+.calendario-semana,
+.calendario-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--e1);
+}
+.calendario-semana {
+  padding-bottom: var(--e2);
+  font-size: var(--txt-rotulo);
+  text-align: center;
+  color: var(--tinta-2);
+}
+.dia {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: var(--e1);
+  min-height: 2.875rem;
+  padding: var(--e1) 0;
+  border: var(--traco) solid transparent;
+  border-radius: var(--raio-mini);
+  line-height: 1.2;
+}
+.dia:hover {
+  background: var(--cartao-2);
+}
+.dia-hoje .dia-numero {
+  font-weight: var(--peso-forte);
+  color: var(--destaque);
+}
+.dia[aria-pressed='true'] {
+  border-color: var(--destaque);
+  background: var(--destaque-fundo);
+}
+/* Mais para o que entra, menos para o que sai: dá para entender sem depender da cor. */
+.dia-marcas {
+  display: flex;
+  gap: 0.25rem;
+  min-height: 0.5rem;
+}
+.dia-marcas i,
+.calendario-legenda i {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.dia-entra {
+  color: var(--bom);
+  background: linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat, linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
+}
+.dia-sai {
+  color: var(--tinta-2);
+  background: linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat;
+}
+.dia-negativo:not([aria-pressed='true']) {
+  background: var(--ruim-fundo);
+}
+.dia-valores {
+  display: none;
+}
+.calendario-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e4);
+  padding-top: var(--e3);
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.calendario-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+}
+.calendario-legenda .dia-falta {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--raio-mini);
+  background: var(--ruim-fundo);
+}
+.dia-aberto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}
+.dia-aberto h2 {
+  font-size: var(--txt-medio);
+}
+@media (min-width: 64rem) {
+  .calendario {
+    padding: var(--e4);
+  }
+  .dia {
+    align-content: start;
+    justify-items: stretch;
+    min-height: 5.25rem;
+    padding: var(--e2);
+    text-align: left;
+  }
+  .dia-marcas {
+    display: none;
+  }
+  .dia-valores {
+    display: grid;
+    font-size: var(--txt-rotulo);
+    line-height: 1.35;
+  }
+  .calendario-legenda {
+    display: none;
+  }
+}
+
+/* ----- Posso comprar? ----- */
+.comprar-formulario {
+  align-content: start;
+}
+.veredito {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--e3);
+  padding: var(--e4);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+.veredito h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  scroll-margin-top: var(--e6);
+  font-size: var(--txt-grande);
+  outline: none;
+}
+.veredito-bom {
+  background: var(--bom-fundo);
+}
+.veredito-bom h2 .icone {
+  color: var(--bom);
+}
+.veredito-atencao {
+  background: var(--atencao-fundo);
+}
+.veredito-atencao h2 .icone {
+  color: var(--atencao);
+}
+.veredito-ruim {
+  background: var(--ruim-fundo);
+}
+.veredito-ruim h2 .icone {
+  color: var(--ruim);
+}

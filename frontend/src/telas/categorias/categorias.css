@@ -1,0 +1,60 @@
+.ramo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}
+.ramo-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.ramo-mae {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: var(--toque);
+  text-align: left;
+}
+.ramo-mae > span:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+/* Aqui a cor é o assunto: o desenho aparece com ela inteira. */
+.ramo .ladrilho {
+  color: var(--cor);
+}
+.ramo-mae small {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.ramo-filhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+.ramo-filha {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--e3);
+  border-radius: var(--raio-total);
+  background: var(--cartao-2);
+  font-size: var(--txt-rotulo);
+  font-weight: var(--peso-medio);
+}
+@media (hover: hover) {
+  .ramo-filha:hover {
+    background: var(--linha);
+  }
+  .ramo-mae:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}

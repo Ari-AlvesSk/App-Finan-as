@@ -1,0 +1,169 @@
+.publica {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--e4) var(--margem) calc(var(--e6) + env(safe-area-inset-bottom));
+}
+.publica > main {
+  flex: 1;
+}
+.publica-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+.publica-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: var(--toque);
+  color: var(--tinta);
+  letter-spacing: var(--aperto);
+  text-decoration: none;
+}
+.publica-fim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e6);
+  margin-top: var(--e12);
+  padding-top: var(--e4);
+  border-top: var(--traco) solid var(--linha);
+}
+.publica-fim a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+}
+
+.vitrine {
+  display: grid;
+  gap: var(--e8);
+  padding-block: var(--e8);
+}
+.vitrine-texto {
+  display: grid;
+  gap: var(--e5);
+}
+.vitrine-texto h1 {
+  font-size: var(--txt-heroi);
+  line-height: 1.08;
+  letter-spacing: var(--aperto-numero);
+}
+.vitrine-texto > p {
+  max-width: 34rem;
+  font-size: var(--txt-medio);
+  color: var(--tinta-2);
+  text-wrap: balance;
+}
+.vitrine-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+}
+.vitrine-exemplo {
+  display: grid;
+  gap: var(--e4);
+  min-width: 0;
+}
+.vitrine-partes {
+  display: grid;
+  gap: var(--e4);
+}
+.vitrine-partes .cartao {
+  display: grid;
+  align-content: start;
+  gap: var(--e3);
+}
+.vitrine-partes h2,
+.vitrine-mais h2 {
+  font-size: var(--txt-grande);
+}
+.vitrine-frase {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  justify-self: start;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--raio);
+  background: var(--campo);
+}
+.vitrine-faturas {
+  display: grid;
+  gap: var(--e3);
+}
+.vitrine-faturas li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e1) var(--e3);
+}
+.vitrine-faturas .barra {
+  grid-column: span 2;
+}
+
+.vitrine-mais {
+  display: grid;
+  justify-items: start;
+  gap: var(--e6);
+  margin-top: var(--e12);
+}
+.vitrine-mais ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--e5) var(--e8);
+  width: 100%;
+}
+.vitrine-mais li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e3);
+}
+.vitrine-mais li p > * {
+  display: block;
+}
+
+/* No celular os botões vão de ponta a ponta, na mesma linha dos cartões. */
+@media (max-width: 40rem) {
+  .vitrine-botoes > .botao {
+    flex: 1 1 auto;
+  }
+  .vitrine-mais > .botao {
+    width: 100%;
+  }
+}
+
+/* Privacidade e termos: texto para ler. */
+.leitura {
+  max-width: 44rem;
+  padding-block: var(--e8);
+}
+.leitura h1 {
+  font-size: var(--txt-titulo);
+}
+.leitura h2 {
+  margin-top: var(--e8);
+  font-size: var(--txt-medio);
+}
+.leitura :is(p, ul) {
+  margin-top: var(--e3);
+}
+.leitura ul {
+  display: grid;
+  gap: var(--e2);
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+@media (min-width: 64rem) {
+  .vitrine {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--e16);
+    padding-block: var(--e16);
+  }
+  .vitrine-partes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

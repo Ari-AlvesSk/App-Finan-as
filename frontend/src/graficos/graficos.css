@@ -1,0 +1,225 @@
+.figura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+  margin: 0;
+}
+.figura-leitura {
+  display: grid;
+  gap: var(--e1);
+}
+.figura-onde {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.figura-valores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2) var(--e5);
+}
+.figura-valor {
+  display: grid;
+  line-height: 1.3;
+}
+.figura-nome {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.figura-cor {
+  flex: none;
+  width: 0.75rem;
+  height: 0.25rem;
+  border-radius: var(--raio-total);
+}
+.figura-cor-coluna {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 0.1875rem;
+}
+.figura-desenho {
+  border-radius: var(--raio-p);
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.figura-desenho svg {
+  display: block;
+  overflow: visible;
+}
+
+.figura-cor-a {
+  background: var(--grafico-a);
+}
+.figura-cor-b {
+  background: var(--grafico-b);
+}
+.figura-cor-fundo {
+  background: var(--grafico-fundo);
+}
+.cor-a {
+  fill: var(--grafico-a);
+}
+.cor-b {
+  fill: var(--grafico-b);
+}
+.cor-fundo {
+  fill: var(--grafico-fundo);
+}
+.cor-ruim {
+  fill: var(--ruim);
+}
+.linha-a {
+  stroke: var(--grafico-a);
+}
+.linha-b {
+  stroke: var(--grafico-b);
+}
+.linha-fundo {
+  stroke: var(--grafico-fundo);
+}
+.linha-ruim {
+  stroke: var(--ruim);
+}
+
+.grafico-linha {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.grafico-area {
+  opacity: 0.12;
+}
+.grafico-ponto {
+  stroke: var(--cartao-solido);
+  stroke-width: 2;
+}
+.grafico-marcado {
+  fill: var(--cartao-solido);
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+.grafico-mira {
+  stroke: var(--borda-campo);
+  stroke-width: 1;
+}
+.grafico-faixa {
+  fill: var(--cartao-2);
+}
+.eixo-linha {
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+.eixo-zero {
+  stroke: var(--borda-campo);
+}
+.eixo-texto {
+  /* Cresce com a letra do aparelho só até onde a margem do desenho aguenta. */
+  font-size: clamp(11px, 0.6875rem, 14px);
+  font-variant-numeric: tabular-nums;
+  fill: var(--tinta-2);
+}
+.eixo-escolhido {
+  font-weight: var(--peso-forte);
+  fill: var(--tinta);
+}
+
+.figura-rola {
+  overflow-x: auto;
+}
+.figura table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--txt-rotulo);
+  font-variant-numeric: tabular-nums;
+}
+.figura th,
+.figura td {
+  padding: var(--e2) var(--e2) var(--e2) 0;
+  border-top: var(--traco) solid var(--linha);
+  text-align: right;
+  white-space: nowrap;
+}
+.figura th:first-child {
+  text-align: left;
+  font-weight: var(--peso-medio);
+}
+.figura thead th {
+  border-top: 0;
+  font-weight: var(--peso-normal);
+  color: var(--tinta-2);
+}
+.figura tr > :last-child {
+  padding-right: 0;
+}
+
+/* ----- Ranking ----- */
+.ranking > li + li {
+  border-top: var(--traco) solid var(--linha);
+}
+.ranking-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  padding-block: var(--e3);
+}
+.ranking-linha > .icone {
+  color: var(--tinta-2);
+  transition: transform var(--rapido);
+}
+.ranking-linha[aria-expanded='true'] > .icone {
+  transform: rotate(180deg);
+}
+.ranking-meio {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e1);
+  min-width: 0;
+}
+.ranking-meio small {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.ranking-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e2);
+  line-height: 1.35;
+}
+.ranking-nome {
+  flex: 1 1 4rem;
+  min-width: 0;
+  font-weight: var(--peso-medio);
+  overflow-wrap: anywhere;
+}
+.ranking-parte {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.ranking-trilho {
+  height: 0.5rem;
+}
+.ranking-trilho > span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--grafico-a);
+}
+.ranking-dentro:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+  margin-bottom: var(--e3);
+  padding: var(--e2) var(--e3) var(--e3);
+  border-radius: var(--raio-p);
+  background: var(--campo);
+}
+.ranking-dentro .ranking-linha {
+  padding-block: var(--e2);
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <!-- csp -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>%NOME%</title>
+    <meta name="description" content="%FRASE%" />
+    <meta name="theme-color" content="%TEMA_ESCURO%" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <!-- O cartão que aparece quando alguém manda o link. O endereço completo vem de marca.json. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="%NOME%" />
+    <meta property="og:title" content="%NOME%" />
+    <meta property="og:description" content="%FRASE%" />
+    <meta property="og:url" content="%ENDERECO%" />
+    <meta property="og:image" content="%ENDERECO%previa.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%NOME%: %FRASE%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icones/apple-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="%NOME_CURTO%" />
+    <script src="./tema.js"></script>
+  </head>
+  <body>
+    <div id="raiz">
+      <div class="abertura" role="status">
+        <img src="./icone.svg" alt="" width="64" height="64" />
+        <p>Abrindo %NOME%...</p>
+      </div>
+    </div>
+    <noscript>Este app precisa do JavaScript ligado no navegador para funcionar.</noscript>
+    <script type="module" src="/src/principal.tsx"></script>
+  </body>
+</html>

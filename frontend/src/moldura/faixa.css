@@ -1,0 +1,97 @@
+/* Um cartão no alto da tela. Abre empurrando o resto devagar, sem dar um pulo. */
+.faixa-lugar {
+  display: grid;
+  grid-template-rows: 1fr;
+  width: 100%;
+  max-width: calc(var(--largura-tela) + 2 * var(--margem));
+  margin-inline: auto;
+  padding: 0 var(--margem);
+  animation: faixa-abre 0.45s var(--curva) backwards;
+}
+.faixa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 0;
+  margin-top: var(--e3);
+  padding: var(--e3) var(--e4);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--cartao-beira);
+  font-size: var(--txt-pequeno);
+  overflow: hidden;
+}
+.faixa > .icone {
+  color: var(--destaque);
+}
+.faixa p {
+  flex: 1;
+  min-width: 0;
+}
+.faixa p > * {
+  display: block;
+}
+.faixa p > span {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.faixa-tempo {
+  color: var(--tinta-2);
+}
+.faixa > .andando {
+  position: absolute;
+  inset: auto 0 0;
+  width: auto;
+  height: 0.1875rem;
+  border-radius: 0;
+}
+.faixa-botao {
+  min-height: var(--toque);
+  padding-inline: var(--e3);
+  color: var(--destaque);
+  font-weight: var(--peso-forte);
+}
+@keyframes faixa-abre {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/* Espera um instante para aparecer: quando o servidor responde na hora, ninguém vê. */
+.atualizando {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-faixa);
+  height: 3px;
+  overflow: hidden;
+  opacity: 0;
+  animation: atualizando-surge 0.2s 0.5s forwards;
+}
+.atualizando::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--destaque), transparent);
+  animation: atualizando-passa 1.4s linear infinite;
+}
+@keyframes atualizando-surge {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes atualizando-passa {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atualizando::before {
+    background: var(--destaque);
+    animation: none;
+  }
+}

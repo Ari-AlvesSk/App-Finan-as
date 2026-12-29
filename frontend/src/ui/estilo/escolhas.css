@@ -1,0 +1,50 @@
+.categorias {
+  display: grid;
+  gap: var(--e3);
+  margin-top: var(--e4);
+}
+.categoria-grupo {
+  border-radius: var(--raio);
+  background: var(--cartao);
+  padding: var(--e1) var(--e3);
+}
+.categoria {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  min-height: 3.5rem;
+  font-weight: var(--peso-medio);
+}
+.categoria span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.categoria[aria-pressed='true'] span:last-child {
+  color: var(--destaque);
+  font-weight: var(--peso-forte);
+}
+.categoria-filhas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0 var(--e3);
+  padding-bottom: var(--e2);
+}
+.categoria-filha {
+  min-height: var(--toque);
+  gap: var(--e2);
+  font-size: var(--txt-pequeno);
+  font-weight: var(--peso-normal);
+}
+.caixa-botao {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.caixa-botao > span:not(.ladrilho, .banco) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

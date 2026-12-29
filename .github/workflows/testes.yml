@@ -1,0 +1,52 @@
+# Confere os dois lados a cada mudança: tipos, testes e montagem.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Chegou mudança nova: a conferência da anterior pode parar.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    name: ${{ matrix.nome }}
+    # Versão fixa: o MongoDB dos testes é o 8.0, feito para esta.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: Site, pasta: frontend }
+          # Os testes da API baixam e usam um MongoDB de verdade.
+          - { nome: API, pasta: backend }
+    defaults:
+      run:
+        working-directory: ${{ matrix.pasta }}
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.pasta }}/package-lock.json
+      - name: Instalar
+        run: npm ci
+      - name: Conferir os tipos
+        run: npm run tipos
+      - name: Testar
+        run: npm test
+      - name: Montar
+        run: npm run build

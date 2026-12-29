@@ -1,0 +1,126 @@
+.entrada {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.entrada-meio {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: var(--e6);
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--e8) var(--margem);
+}
+.entrada-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+}
+.entrada-marca img {
+  flex: none;
+}
+.entrada-marca p > * {
+  display: block;
+}
+.entrada-marca b {
+  font-size: var(--txt-medio);
+  letter-spacing: var(--aperto);
+}
+.entrada-marca span {
+  font-size: var(--txt-pequeno);
+  color: var(--tinta-2);
+}
+.entrada-cartao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e5);
+  padding: var(--e6) var(--e5);
+  border-radius: var(--raio-folha);
+  background: var(--cartao);
+}
+.entrada-cartao h1 {
+  font-size: var(--txt-titulo);
+}
+.entrada-cartao header p {
+  margin-top: var(--e2);
+}
+.entrada-cartao header .entrada-antes {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin: 0 0 var(--e2);
+  font-size: var(--txt-pequeno);
+  font-weight: var(--peso-medio);
+  color: var(--destaque);
+}
+.entrada-depois {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e1) var(--e2);
+  color: var(--tinta-2);
+}
+.entrada-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  font-weight: var(--peso-forte);
+}
+.codigo {
+  display: grid;
+  gap: var(--e3);
+}
+/* O código inteiro numa linha só: a letra encolhe o necessário para caber. */
+.codigo-texto {
+  container-type: inline-size;
+  padding: var(--e4) var(--e3);
+  border: var(--traco) dashed var(--borda-campo);
+  border-radius: var(--raio-p);
+  background: var(--campo);
+  font-weight: var(--peso-forte);
+  text-align: center;
+  user-select: all;
+}
+.codigo-texto > span {
+  font-size: min(var(--txt-grande), calc(100cqi / (var(--letras) * 0.7)));
+  white-space: nowrap;
+}
+.codigo-levar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--e2);
+}
+
+@media (min-width: 64rem) {
+  .entrada-meio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: center;
+    column-gap: var(--e16);
+    max-width: 66rem;
+  }
+  .entrada-marca {
+    grid-row: span 2;
+    display: grid;
+    gap: var(--e6);
+  }
+  .entrada-marca img {
+    width: 5rem;
+    height: 5rem;
+  }
+  .entrada-marca b {
+    margin-bottom: var(--e3);
+    font-size: var(--txt-heroi);
+    line-height: 1.08;
+    letter-spacing: var(--aperto-numero);
+  }
+  .entrada-marca span {
+    max-width: 26rem;
+    font-size: var(--txt-grande);
+  }
+  .entrada-cartao {
+    padding: var(--e8);
+  }
+}

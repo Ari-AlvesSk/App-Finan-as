@@ -1,0 +1,78 @@
+.mais-pessoa {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+.mais-nome {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.mais-nome > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mais-nome > small {
+  font-size: var(--txt-rotulo);
+  color: var(--tinta-2);
+}
+.mais-pessoa > .icone {
+  color: var(--destaque);
+}
+.mais-titulo {
+  padding: 0 var(--e1) var(--e2);
+  font-size: var(--txt-rotulo);
+  font-weight: var(--peso-medio);
+  letter-spacing: 0;
+  color: var(--tinta-2);
+}
+.mais-grade {
+  display: grid;
+  /* Três por linha; em tela estreita ou com letra grande, duas. Com seis itens nunca sobra buraco. */
+  grid-template-columns: repeat(auto-fill, minmax(min(50% - var(--e1), max(33% - var(--e1), 6.25rem)), 1fr));
+  gap: var(--e1);
+  padding: var(--e2);
+}
+.mais-item {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--e2);
+  height: 100%;
+  padding: var(--e3) var(--e1);
+  border-radius: var(--raio-p);
+  color: var(--tinta);
+  font-size: var(--txt-rotulo);
+  font-weight: var(--peso-medio);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transition: background-color var(--rapido);
+}
+.mais-item:active {
+  background: var(--cartao-2);
+}
+@media (hover: hover) {
+  .mais-item:hover {
+    background: var(--cartao-2);
+  }
+}
+.mais-desenho {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--destaque-fundo);
+  color: var(--destaque);
+}
+@media (min-width: 40rem) {
+  .mais-grade {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
