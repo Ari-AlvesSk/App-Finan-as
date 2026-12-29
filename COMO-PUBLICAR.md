@@ -97,7 +97,7 @@ A primeira vez pode levar cerca de um minuto. Precisa aparecer `"banco":"conecta
    ```
 
 5. Clique em **Commit changes** e confirme em **Commit changes** de novo.
-6. Abra a aba **Actions**. **Publicar o site** aparece com uma bolinha amarela, que quer dizer "trabalhando". Quando ficar verde, está no ar. Se houver uma linha mais antiga com X vermelho, não ligue: ela é de antes de você fazer o passo 2.
+6. Abra a aba **Actions**. **Publicar o site** aparece com uma bolinha amarela, que quer dizer "trabalhando". Quando ficar verde, está no ar.
 7. Abra https://ari-alvessk.github.io/App-Finan-as/
 
 ---
@@ -124,6 +124,7 @@ A primeira vez pode levar cerca de um minuto. Precisa aparecer `"banco":"conecta
 | `/api/saude` diz que o banco não respondeu | Confira a lista de endereços no Atlas (Parte 2) e se o banco não está pausado |
 | O Atlas avisou que pausou o banco | Acontece depois de 30 dias sem ninguém usar. No Atlas, abra **Clusters** e clique em **Resume**. Os dados continuam lá |
 | Em **Actions**, a linha mais nova está com X vermelho | Clique nela para ver onde parou. Se foi em **configure-pages** ou em **Publicar**, confira a Parte 3, passo 2, e clique em **Re-run all jobs**. Se foi em **Conferir os tipos e montar**, o mais comum é uma aspa ou chave que sumiu do `config.json`: compare com o passo 4 da Parte 3. Se foi em outro lugar, copie a mensagem e peça ajuda ao Claude nesta pasta |
+| Em **Actions** ficou verde, mas o site não abre | Clique na linha **Publicar o site**. Se **Publicar** estiver cinza, faltou a Parte 3, passo 2. Faça esse passo e clique em **Re-run all jobs** |
 | **Pages** pede para pagar | No plano grátis do GitHub o repositório precisa ser público. Fica em **Settings** > **General**, no fim da página, em **Change repository visibility**. Não há segredo nenhum dentro dele |
 | O servidor parou no fim do mês | O Render dá 750 horas grátis por mês, o suficiente para um servidor. Se você tem outros lá, eles dividem essas horas |
 
