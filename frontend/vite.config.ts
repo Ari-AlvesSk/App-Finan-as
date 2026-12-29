@@ -30,7 +30,7 @@ function enderecoDaApi(publicando: boolean): string {
   try {
     return arrumarEndereco(lerJson<{ apiUrl?: unknown }>('public/config.json').apiUrl);
   } catch {
-    throw new Error('O arquivo frontend/public/config.json não está certo. Ele tem que ficar assim, com o seu endereço: { "apiUrl": "https://controle-de-gastos-api.onrender.com" }');
+    throw new Error('O arquivo frontend/public/config.json não está certo. Ele tem que ficar assim, com o seu endereço: { "apiUrl": "https://seu-servidor.onrender.com" }');
   }
 }
 
